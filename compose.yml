@@ -7,7 +7,7 @@ services:
     ports:
       - "3306:3306"
     networks:
-      - mynetwork
+      - mynewnetwork
 
   auth_service:
     image: dvahesh2001/pylib:authimage
@@ -16,7 +16,7 @@ services:
     ports:
       - "5001:5001"
     networks:
-      - mynetwork
+      - mynewnetwork
     depends_on:
       - db
 
@@ -27,7 +27,7 @@ services:
     ports:
       - "5002:5002"
     networks:
-      - mynetwork
+      - mynewnetwork
     depends_on:
       - db
 
@@ -38,7 +38,7 @@ services:
     ports:
       - "5003:5003"
     networks:
-      - mynetwork
+      - mynewnetwork
     depends_on:
       - db
 
@@ -49,12 +49,12 @@ services:
     ports:
       - "5000:5000"
     networks:
-      - mynetwork
+      - mynewnetwork
     depends_on:
       - auth
       - book
       - borrow
 
 networks:
-  mynetwork:
+  mynewnetwork:
     driver: overlay
