@@ -1,7 +1,7 @@
 ---
 services:
   db:
-    image: dvahesh2001/pyapp:database-image
+    image: dvahesh2001/pylib:dbimage
     deploy:
       replicas: 1
     ports:
@@ -10,7 +10,7 @@ services:
       - mynetwork
 
   auth_service:
-    image: dvahesh2001/pyapp:auth-image
+    image: dvahesh2001/pylib:authimage
     deploy:
       replicas: 1
     ports:
@@ -19,10 +19,9 @@ services:
       - mynetwork
     depends_on:
       - db
-    
 
   book_service:
-    image: dvahesh2001/pyapp:book-image
+    image: dvahesh2001/pylib:bookimage
     deploy:
       replicas: 1
     ports:
@@ -31,8 +30,9 @@ services:
       - mynetwork
     depends_on:
       - db
+
   borrow_service:
-    image: dvahesh2001/pyapp:borrow-image
+    image: dvahesh2001/pylib:borrowimage
     deploy:
       replicas: 1
     ports:
@@ -43,7 +43,7 @@ services:
       - db
 
   frontend:
-    image: dvahesh2001/pyapp:fe-image
+    image: dvahesh2001/pylib:appimage
     deploy:
       replicas: 1
     ports:
@@ -51,9 +51,9 @@ services:
     networks:
       - mynetwork
     depends_on:
-      - auth_service
-      - book_service
-      - borrow_service
+      - auth
+      - book
+      - borrow
 
 networks:
   mynetwork:
